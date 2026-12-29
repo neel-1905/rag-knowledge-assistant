@@ -1,0 +1,32 @@
+[project]
+name = "rag-knowledge-assistant"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [{ name = "neel-1905", email = "neelnarwadkar@gmail.com" }]
+requires-python = ">=3.15"
+dependencies = [
+    "fastapi[standard]>=0.170.1",
+    "langchain>=1.7.1",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.9.8",
+    "langchain-pinecone>=0.3.0",
+    "langchain-text-splitters>=1.2.0",
+    "pinecone>=8.1.2",
+    "pydantic-settings>=2.16.4",
+    "pymupdf>=1.28.2",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.5",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[project.scripts]
+rag-knowledge-assistant = "rag_knowledge_assistant:main"
+dev = "rag_knowledge_assistant.cli:dev"
+
+[build-system]
+requires = ["uv_build>=0.12.0,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.setuptools.packages.find]
+where = ["src"]
