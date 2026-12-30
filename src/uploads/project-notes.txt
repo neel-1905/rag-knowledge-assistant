@@ -1,0 +1,27 @@
+PROJECT NOTES: TaskFlow 2.0 (sample data)
+
+Team
+- Product owner: Priya Nair
+- Tech lead: Arjun Mehta
+- Frontend: Sana Shaikh, Rohit Kulkarni
+- Backend: Vikram Rao
+- QA: Neha Joshi
+
+Meeting, 3 November 2026
+- Goal: release TaskFlow 2.0 on 15 February 2027.
+- Decided to move real-time updates from polling to WebSockets.
+- Calendar view is in scope. Time tracking is moved to version 2.1.
+
+Meeting, 24 November 2026
+- Dashboard load time is 4.2 seconds. Target is under 2 seconds.
+- Vikram to add Redis caching for dashboard queries by 4 December.
+- Sana to lazy-load the chart components.
+
+Meeting, 15 December 2026
+- Dashboard load time is down to 1.8 seconds.
+- Open bug: duplicate notifications when a user has two tabs open. Owner: Rohit.
+- Beta with 12 customers starts on 11 January 2027.
+
+Risks
+- The WebSocket server has not been load tested above 2,000 connections.
+- QA has only one person for the beta period.
