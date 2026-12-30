@@ -5,6 +5,7 @@ from fastapi import APIRouter, HTTPException
 from rag_knowledge_assistant.api.schemas.question import (
     QuestionRequest,
     QuestionResponse,
+    SourceReference,
 )
 from rag_knowledge_assistant.services.llm_service import generate_answer
 from rag_knowledge_assistant.services.vector_store import search_similar_chunks
@@ -27,7 +28,15 @@ async def ask_question(request: QuestionRequest):
         print(f"Generation: {generation_time - retrieval_time:.2f}s")
         print(f"Total: {generation_time - start:.2f}s")
 
-        sources = list({chunk["metadata"].get("source", "Unknown") for chunk in chunks})
+        sources = [
+            SourceReference(
+                filename=chunk["metadata"].get("source", "Unknown"),
+                page=chunk["metadata"].get("page"),
+                chunk_index=chunk["metadata"].get("chunk_index"),
+                relevance_score=chunk["score"],
+            )
+            for chunk in chunks
+        ]
 
         return QuestionResponse(
             question=request.question,
