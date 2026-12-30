@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from rag_knowledge_assistant.api.routes.document import router as document_router
 from rag_knowledge_assistant.api.routes.question import router as question_routes
 
 app = FastAPI(
@@ -9,6 +10,7 @@ app = FastAPI(
 )
 
 app.include_router(question_routes)
+app.include_router(document_router)
 
 
 @app.get("/health")
