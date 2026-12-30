@@ -5,6 +5,7 @@ from rag_knowledge_assistant.core.config import settings
 client = OpenAI(
     base_url=settings.FREELLM_BASE_URL,
     api_key=settings.FREELLM_API_KEY,
+    timeout=120.0,
 )
 
 

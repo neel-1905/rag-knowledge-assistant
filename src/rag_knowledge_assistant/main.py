@@ -1,10 +1,14 @@
 from fastapi import FastAPI
 
+from rag_knowledge_assistant.api.routes.question import router as question_routes
+
 app = FastAPI(
     title="RAG Knowledge Assistant",
     description="Document-based AI knowledge retrieval system",
     version="0.1.0",
 )
+
+app.include_router(question_routes)
 
 
 @app.get("/health")
